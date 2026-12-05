@@ -196,12 +196,11 @@ sampler <- monty_sampler_random_walk(vcv)
 samples <- monty_sample(likelihood + prior, sampler, 3000,
                         initial = c(0.7, 0.45), n_chains = 3)
 #> 🎄 Sampling [▁▁▁] ■                                |   0% ETA:  1m
-#> 🌲 Sampling [▁▁▁] ■                                |   1% ETA: 19s
-#> 🎄 Sampling [▅▁▁] ■■■■■■■■                         |  23% ETA: 10s
-#> 🌲 Sampling [█▃▁] ■■■■■■■■■■■■■■■                  |  46% ETA:  7s
-#> 🎄 Sampling [██▁] ■■■■■■■■■■■■■■■■■■■■■            |  68% ETA:  4s
-#> 🌲 Sampling [██▅] ■■■■■■■■■■■■■■■■■■■■■■■■■■■■     |  90% ETA:  1s
-#> ✔ Sampled 9000 steps across 3 chains in 13.4s
+#> 🌲 Sampling [▂▁▁] ■■■                              |   6% ETA: 11s
+#> 🎄 Sampling [▇▁▁] ■■■■■■■■■■■                      |  33% ETA:  8s
+#> 🌲 Sampling [█▆▁] ■■■■■■■■■■■■■■■■■■■              |  59% ETA:  5s
+#> 🎄 Sampling [██▄] ■■■■■■■■■■■■■■■■■■■■■■■■■■       |  84% ETA:  2s
+#> ✔ Sampled 9000 steps across 3 chains in 11.5s
 #> 
 samples <- monty_samples_thin(samples, burnin = 1000, thinning_factor = 5)
 ```

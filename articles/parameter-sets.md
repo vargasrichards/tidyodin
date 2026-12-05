@@ -105,13 +105,11 @@ ggplot(traj, aes(time, value, colour = beta, group = beta)) +
 
 ![](parameter-sets_files/figure-html/unnamed-chunk-4-1.png)
 
-### Two parameters at once
+### Sensitivity analysis of two parameters simultaneously
 
-Varying one parameter at a time misses any interaction between them. To
-vary `beta` and `gamma` together, give every combination as its own row.
-[`expand.grid()`](https://rdrr.io/r/base/expand.grid.html) builds the
-grid. `gamma` now varies, so it comes out of `fixed`, and as `N` and
-`I0` keep their defaults nothing needs fixing:
+To vary `beta` and `gamma` together, supply each parameter combination
+as its own row e.g., using
+[`expand.grid()`](https://rdrr.io/r/base/expand.grid.html).
 
 ``` r
 
@@ -152,8 +150,8 @@ traj
 #> # ℹ 1,202 more rows
 ```
 
-With a few values of each, colour can show one parameter and facets the
-other:
+If there are only a few values of each parameter, colour and faceting
+can be used to distinguish the parameter combinations.
 
 ``` r
 
@@ -166,10 +164,11 @@ ggplot(traj, aes(time, value, colour = beta, group = beta)) +
 
 ![](parameter-sets_files/figure-html/unnamed-chunk-7-1.png)
 
-For a finer grid there are too many trajectories to draw, so summarise
-each run by the outcomes of interest and plot those against both
-parameters. Here 676 combinations run together in one system, keeping
-only `I` over a year:
+For a finer grid there may be too many trajectories to explicitly plot
+while maintaining visual clarity, so we can summarise each run by the
+outcome(s) of interest and plot those against both parameters. Here 676
+parameter combinations are run together in one system, keeping only `I`
+(number currently infected) over a year:
 
 ``` r
 
@@ -202,11 +201,9 @@ outcomes
 #> # ℹ 666 more rows
 ```
 
-A heatmap shows each outcome across the grid. The dashed lines join
-combinations with the same basic reproduction number,
-$`R_0 = \beta / \gamma`$, of 1, 2, 4 and 8 from top left to bottom
-right. Combinations where there is no epidemic, so the peak is on day 0,
-are left out of the plot of timing:
+The dashed lines join combinations with the same basic reproduction
+number, $`R_0 = \beta / \gamma`$, of 1, 2, 4 and 8 from top left to
+bottom right.
 
 ``` r
 
@@ -234,15 +231,13 @@ ggplot(dplyr::filter(outcomes, peak_time > 0), aes(beta, gamma)) +
 
 ![](parameter-sets_files/figure-html/unnamed-chunk-9-2.png)
 
-The size of the peak follows the contours: it depends on `beta` and
-`gamma` only through their ratio, $`R_0`$. The timing of the peak cuts
-across them, because two combinations with the same $`R_0`$ but faster
-transmission and recovery spread the same epidemic over less time. The
-pale edge just above $`R_0 = 1`$ is not an error: there `I` barely rises
-above its starting value, so the small peak comes within days.
+The size of the peak follows the $`R_0`$ contours (white lines): it
+depends on `beta` and `gamma` only through their ratio since
+$`R_0 = \frac{\beta}{\gamma}`$.
 
-The same works for a stochastic model with `n_particles`. Join both
-parameters to the trajectories as above and
+This same method works for a two-parameter sensitivity analysis of a
+stochastic model with `n_particles`. Join both parameters to the
+trajectories as above and
 [`summarise_trajectories()`](https://mrc-ide.github.io/tidyodin/reference/summarise_trajectories.md)
 keeps them both as groups, giving a summary per combination.
 
@@ -370,11 +365,11 @@ sampler <- monty_sampler_random_walk(vcv)
 samples <- monty_sample(likelihood + prior, sampler, 3000,
                         initial = c(0.7, 0.45), n_chains = 3)
 #> 🎄 Sampling [▁▁▁] ■                                |   0% ETA:  1m
-#> 🌲 Sampling [▃▁▁] ■■■■■                            |  13% ETA: 12s
-#> 🎄 Sampling [█▁▁] ■■■■■■■■■■■                      |  34% ETA:  9s
-#> 🌲 Sampling [█▅▁] ■■■■■■■■■■■■■■■■■■               |  56% ETA:  6s
-#> 🎄 Sampling [██▃] ■■■■■■■■■■■■■■■■■■■■■■■■■        |  78% ETA:  3s
-#> ✔ Sampled 9000 steps across 3 chains in 13.5s
+#> 🌲 Sampling [▃▁▁] ■■■■■                            |  13% ETA: 10s
+#> 🎄 Sampling [█▂▁] ■■■■■■■■■■■■■                    |  39% ETA:  7s
+#> 🌲 Sampling [█▇▁] ■■■■■■■■■■■■■■■■■■■■             |  65% ETA:  4s
+#> 🎄 Sampling [██▆] ■■■■■■■■■■■■■■■■■■■■■■■■■■■■     |  91% ETA:  1s
+#> ✔ Sampled 9000 steps across 3 chains in 11.5s
 #> 
 samples <- monty_samples_thin(samples, burnin = 1000, thinning_factor = 5)
 
