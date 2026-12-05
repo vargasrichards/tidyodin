@@ -256,7 +256,9 @@ of 1, 2, 4 and 8 from top left to bottom right.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mn>0</mn></msub><annotation encoding="application/x-tex">R_0</annotation></semantics></math>
 contours (white lines): it depends on <code>beta</code> and
 <code>gamma</code> only through their ratio since
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>0</mn></msub><mo>=</mo><mfrac><mi>β</mi><mi>γ</mi></mfrac></mrow><annotation encoding="application/x-tex">R_0 = \frac{\beta}{\gamma}</annotation></semantics></math>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>0</mn></msub><mo>=</mo><mfrac><mi>β</mi><mi>γ</mi></mfrac></mrow><annotation encoding="application/x-tex">R_0 = \frac{\beta}{\gamma}</annotation></semantics></math>.
+Only trajectories with $R_0 &gt; 0 $ and therefore an epidemic peak are
+plotted.</p>
 <p>This same method works for a two-parameter sensitivity analysis of a
 stochastic model with <code>n_particles</code>. Join both parameters to
 the trajectories as above and <code><a href="../reference/summarise_trajectories.html">summarise_trajectories()</a></code>
@@ -369,11 +371,11 @@ the trajectories and the final state of each sample:</p>
 <span><span class="va">samples</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://mrc-ide.github.io/monty/reference/monty_sample.html" class="external-link">monty_sample</a></span><span class="op">(</span><span class="va">likelihood</span> <span class="op">+</span> <span class="va">prior</span>, <span class="va">sampler</span>, <span class="fl">3000</span>,</span>
 <span>                        initial <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.7</span>, <span class="fl">0.45</span><span class="op">)</span>, n_chains <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 🎄 Sampling [<span style="color: #FFAF00;">▁</span>▁▁] <span style="color: #00BB00;">■                               </span> |   0% ETA:  1m</span></span>
-<span><span class="co">#&gt; 🌲 Sampling [<span style="color: #FFAF00;">▃</span>▁▁] <span style="color: #00BB00;">■■■■■                           </span> |  13% ETA: 10s</span></span>
-<span><span class="co">#&gt; 🎄 Sampling [<span style="color: #00BB00;">█</span><span style="color: #FFAF00;">▂</span>▁] <span style="color: #00BB00;">■■■■■■■■■■■■■                   </span> |  39% ETA:  7s</span></span>
-<span><span class="co">#&gt; 🌲 Sampling [<span style="color: #00BB00;">█</span><span style="color: #FFAF00;">▇</span>▁] <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■            </span> |  65% ETA:  4s</span></span>
-<span><span class="co">#&gt; 🎄 Sampling [<span style="color: #00BB00;">██</span><span style="color: #FFAF00;">▆</span>] <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■    </span> |  91% ETA:  1s</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Sampled 9000 steps across 3 chains in 11.5s</span></span>
+<span><span class="co">#&gt; 🌲 Sampling [<span style="color: #FFAF00;">▃</span>▁▁] <span style="color: #00BB00;">■■■■■                           </span> |  14% ETA: 12s</span></span>
+<span><span class="co">#&gt; 🎄 Sampling [<span style="color: #00BB00;">█</span><span style="color: #FFAF00;">▁</span>▁] <span style="color: #00BB00;">■■■■■■■■■■■■                    </span> |  35% ETA:  9s</span></span>
+<span><span class="co">#&gt; 🌲 Sampling [<span style="color: #00BB00;">█</span><span style="color: #FFAF00;">▅</span>▁] <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■              </span> |  57% ETA:  6s</span></span>
+<span><span class="co">#&gt; 🎄 Sampling [<span style="color: #00BB00;">██</span><span style="color: #FFAF00;">▃</span>] <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■       </span> |  79% ETA:  3s</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Sampled 9000 steps across 3 chains in 13.7s</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="va">samples</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://mrc-ide.github.io/monty/reference/monty_samples_thin.html" class="external-link">monty_samples_thin</a></span><span class="op">(</span><span class="va">samples</span>, burnin <span class="op">=</span> <span class="fl">1000</span>, thinning_factor <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span></span>

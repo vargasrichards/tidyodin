@@ -233,7 +233,8 @@ ggplot(dplyr::filter(outcomes, peak_time > 0), aes(beta, gamma)) +
 
 The size of the peak follows the $`R_0`$ contours (white lines): it
 depends on `beta` and `gamma` only through their ratio since
-$`R_0 = \frac{\beta}{\gamma}`$.
+$`R_0 = \frac{\beta}{\gamma}`$. Only trajectories with \$R_0 \> 0 \$ and
+therefore an epidemic peak are plotted.
 
 This same method works for a two-parameter sensitivity analysis of a
 stochastic model with `n_particles`. Join both parameters to the
@@ -365,11 +366,11 @@ sampler <- monty_sampler_random_walk(vcv)
 samples <- monty_sample(likelihood + prior, sampler, 3000,
                         initial = c(0.7, 0.45), n_chains = 3)
 #> 🎄 Sampling [▁▁▁] ■                                |   0% ETA:  1m
-#> 🌲 Sampling [▃▁▁] ■■■■■                            |  13% ETA: 10s
-#> 🎄 Sampling [█▂▁] ■■■■■■■■■■■■■                    |  39% ETA:  7s
-#> 🌲 Sampling [█▇▁] ■■■■■■■■■■■■■■■■■■■■             |  65% ETA:  4s
-#> 🎄 Sampling [██▆] ■■■■■■■■■■■■■■■■■■■■■■■■■■■■     |  91% ETA:  1s
-#> ✔ Sampled 9000 steps across 3 chains in 11.5s
+#> 🌲 Sampling [▃▁▁] ■■■■■                            |  14% ETA: 12s
+#> 🎄 Sampling [█▁▁] ■■■■■■■■■■■■                     |  35% ETA:  9s
+#> 🌲 Sampling [█▅▁] ■■■■■■■■■■■■■■■■■■               |  57% ETA:  6s
+#> 🎄 Sampling [██▃] ■■■■■■■■■■■■■■■■■■■■■■■■■        |  79% ETA:  3s
+#> ✔ Sampled 9000 steps across 3 chains in 13.7s
 #> 
 samples <- monty_samples_thin(samples, burnin = 1000, thinning_factor = 5)
 
