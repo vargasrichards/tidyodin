@@ -202,13 +202,20 @@ outcomes
 ```
 
 The dashed lines join combinations with the same basic reproduction
-number, $`R_0 = \beta / \gamma`$, of 1, 2, 4 and 8 from top left to
-bottom right.
+number, $`R_0 = \beta / \gamma`$. Each is labelled near where it leaves
+the grid:
 
 ``` r
 
-r0_lines <- geom_contour(aes(z = beta / gamma), breaks = c(1, 2, 4, 8),
-                         colour = "white", linetype = "dashed")
+r0 <- data.frame(R0 = c(1, 2, 4, 8))
+r0$beta <- 0.95 * pmin(max(outcomes$beta), max(outcomes$gamma) * r0$R0)
+r0$gamma <- r0$beta / r0$R0
+
+r0_lines <- list(
+  geom_contour(aes(z = beta / gamma), breaks = r0$R0,
+               colour = "white", linetype = "dashed"),
+  geom_label(aes(label = paste("R[0] ==", R0)), data = r0, parse = TRUE,
+             size = 3))
 
 ggplot(outcomes, aes(beta, gamma)) +
   geom_raster(aes(fill = peak_size)) +
@@ -219,22 +226,25 @@ ggplot(outcomes, aes(beta, gamma)) +
 
 ![](parameter-sets_files/figure-html/unnamed-chunk-9-1.png)
 
+The size of the peak follows the $`R_0`$ contours: it depends on `beta`
+and `gamma` only through their ratio.
+
+Where $`R_0 \le 1`$ there is no epidemic: `I` falls from the start, so
+its peak is at time 0. Those runs are shown in grey on the day of the
+peak:
+
 ``` r
 
+outcomes$peak_time[outcomes$peak_time == 0] <- NA
 
-ggplot(dplyr::filter(outcomes, peak_time > 0), aes(beta, gamma)) +
+ggplot(outcomes, aes(beta, gamma)) +
   geom_raster(aes(fill = peak_time)) +
   r0_lines +
-  scale_fill_met_c("Hokusai3") +
+  scale_fill_met_c("Hokusai3", na.value = "grey60") +
   labs(fill = "day of peak")
 ```
 
-![](parameter-sets_files/figure-html/unnamed-chunk-9-2.png)
-
-The size of the peak follows the $`R_0`$ contours (white lines): it
-depends on `beta` and `gamma` only through their ratio since
-$`R_0 = \frac{\beta}{\gamma}`$. Only trajectories with \$R_0 \> 0 \$ and
-therefore an epidemic peak are plotted.
+![](parameter-sets_files/figure-html/unnamed-chunk-10-1.png)
 
 This same method works for a two-parameter sensitivity analysis of a
 stochastic model with `n_particles`. Join both parameters to the
@@ -316,7 +326,7 @@ ggplot(traj, aes(time, value, colour = factor(beta),
   guides(colour = guide_legend(override.aes = list(alpha = 1)))
 ```
 
-![](parameter-sets_files/figure-html/unnamed-chunk-12-1.png)
+![](parameter-sets_files/figure-html/unnamed-chunk-13-1.png)
 
 [`summarise_trajectories()`](https://mrc-ide.github.io/tidyodin/reference/summarise_trajectories.md)
 summarises over particles and draws, keeping any other columns as
@@ -334,7 +344,7 @@ ggplot(summarise_trajectories(traj),
   labs(y = "I", fill = "beta", colour = "beta")
 ```
 
-![](parameter-sets_files/figure-html/unnamed-chunk-13-1.png)
+![](parameter-sets_files/figure-html/unnamed-chunk-14-1.png)
 
 A stochastic model can also be run without the noise, by passing
 `deterministic = TRUE`. Random draws are then replaced by their
@@ -366,10 +376,12 @@ sampler <- monty_sampler_random_walk(vcv)
 samples <- monty_sample(likelihood + prior, sampler, 3000,
                         initial = c(0.7, 0.45), n_chains = 3)
 #> 🎄 Sampling [▁▁▁] ■                                |   0% ETA:  1m
-#> 🌲 Sampling [▂▁▁] ■■■                              |   5% ETA:  9s
-#> 🎄 Sampling [█▁▁] ■■■■■■■■■■■■                     |  37% ETA:  6s
-#> 🌲 Sampling [██▁] ■■■■■■■■■■■■■■■■■■■■■■           |  69% ETA:  3s
-#> ✔ Sampled 9000 steps across 3 chains in 9.4s
+#> 🌲 Sampling [▃▁▁] ■■■■                             |  10% ETA: 12s
+#> 🎄 Sampling [▇▁▁] ■■■■■■■■■■■                      |  33% ETA:  9s
+#> 🌲 Sampling [█▅▁] ■■■■■■■■■■■■■■■■■                |  53% ETA:  6s
+#> 🎄 Sampling [██▂] ■■■■■■■■■■■■■■■■■■■■■■■■         |  76% ETA:  3s
+#> 🌲 Sampling [██▇] ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■   |  98% ETA:  0s
+#> ✔ Sampled 9000 steps across 3 chains in 13.6s
 #> 
 samples <- monty_samples_thin(samples, burnin = 1000, thinning_factor = 5)
 
@@ -415,7 +427,7 @@ ggplot(both, aes(time, value)) +
   guides(colour = guide_legend(override.aes = list(alpha = 1)))
 ```
 
-![](parameter-sets_files/figure-html/unnamed-chunk-16-1.png)
+![](parameter-sets_files/figure-html/unnamed-chunk-17-1.png)
 
 The result can itself be continued, and `n_particles` runs several
 realisations forward from each sample’s state.
@@ -478,7 +490,7 @@ ggplot(summarise_trajectories(scenarios), aes(time, fill = scenario)) +
   labs(y = "incidence")
 ```
 
-![](parameter-sets_files/figure-html/unnamed-chunk-19-1.png)
+![](parameter-sets_files/figure-html/unnamed-chunk-20-1.png)
 
 The same changed parameters can be used from the end of the fit instead,
 for an intervention that starts on day 20. Each sample still continues
@@ -505,7 +517,7 @@ ggplot(summarise_trajectories(future), aes(time, fill = scenario)) +
   labs(y = "incidence")
 ```
 
-![](parameter-sets_files/figure-html/unnamed-chunk-20-1.png)
+![](parameter-sets_files/figure-html/unnamed-chunk-21-1.png)
 
 Parameters that are fixed in the packer, such as `N` here, can be
 changed for a counterfactual with the `fixed` argument of either
