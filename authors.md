@@ -4,6 +4,8 @@
 
 - **L. Whittles**. Author, maintainer.
 
+- **Alexis Vargas Richards**. Contributor.
+
 ## Citation
 
 Source:
